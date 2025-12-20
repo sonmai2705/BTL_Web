@@ -2,7 +2,7 @@
 <form action="index.php?page_layout=Dangxuat" method="post">
     <input type="radio" name="okko" value="1">Có<br>
     <input type="radio" name="okko" value="0">Ko<br>
-    <button type="submit">Dang xuat</button>
+    <button type="submit">Xác nhận</button>
 </form>
 <?php
     if (isset($_POST['okko'])) {

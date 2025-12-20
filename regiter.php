@@ -42,11 +42,12 @@
                                 $ten=$_POST['ten'];
                                 $email=$_POST['email'];
                                 $pass=$_POST['password'];
-                                $sql="INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`,`email`) VALUES ('$ten','$pass','$email')";
+                                $sql="INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`,`email`,`avatar`) 
+                                VALUES ('$ten','$pass','$email','uploads\avamacdinh.jpg')";
                                 $result=mysqli_query($conn,$sql);
                                 echo "oske";
                         }else {
-                            echo "Chua gion dau";
+                            echo "Hãy điền thông tin";
                         }
                     ?>
                 </div>
@@ -54,7 +55,7 @@
             
             <div class="login-conten" id="login-r">
                 <h1>
-                    Tên trang web
+                    Tri thức là sức mạnh
                 </h1>
                 <p>
                     Bằng cách đăng ký, bạn đã đồng ý với Điều khoản sử dụng<br> và chính sách bảo mật của chúng tôi.

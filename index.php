@@ -12,6 +12,8 @@
         if (!isset($_SESSION["username"])) {
             header('location: login.php');
         }
+        include "connect.php";
+        $userid=$_SESSION['userid'];
     ?>
     <header>
         <div class="header-conten">
@@ -19,18 +21,17 @@
                 <ul>
                     <li>Logo</li>
                     <li><a href="index.php?page_layout=Trangchu">Trang chủ</a></li>
-                    <li><a href="index.php?page_layout=Khoahoc">Khóa học</a></li>
+                    <li><a href="index.php?page_layout=Khoahoc">Môn học</a></li>
                     <li><a href="index.php?page_layout=Ontap">Ôn tập</a></li>
 
                 </ul>
             </nav>
             <div>
-                <a href="index.php?page_layout=Trangcanhan">Trang cá nhân</a>
+                <a href="index.php?page_layout=Trangcanhan&id=<?php echo $userid?>">Trang cá nhân</a>
                 <a href="index.php?page_layout=Dangxuat">Đăng xuất</a>
             </div>
         </div>
     </header>
-    <main>
         <?php
             if (isset($_GET['page_layout'])) {
                 switch ($_GET['page_layout']) {
@@ -49,6 +50,9 @@
                 case 'Dangxuat':
                     include "dangxuat.php";
                     break;
+                case 'Capnhat':
+                    include "capnhatpro.php";
+                    break;
                 default:
                     include "gioithieu.php";
                     break;
@@ -57,6 +61,5 @@
                 include "gioithieu.php";
             }
         ?>
-    </main>
 </body>
 </html>

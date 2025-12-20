@@ -45,7 +45,8 @@
                             if (mysqli_num_rows($result)>0) {
                                 session_start();
                                 $_SESSION["username"] = $user['ten_dang_nhap'];
-                                // echo "Hello " . $_SESSION['username'];
+                                $_SESSION['userid']=$user['Id'];
+                                // echo "Hello " . $_SESSION['userid'];
                                 header('location: index.php');
                             }else {
                                 echo "Ko ton tai!";
@@ -60,7 +61,7 @@
 
             <div class="login-conten" id="login-r">
                 <h1>
-                    Tên trang web
+                    Tri thức là sức mạnh
                 </h1>
                 <p>
                     Đăng nhập để bắt đầu sử dụng dịch vụ của chúng tôi.
